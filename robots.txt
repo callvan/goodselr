@@ -1,4 +1,28 @@
+# 경남리버무역 (김해·장유·창원 중고차 수출) — https://callvan.github.io/goodselr/
+# 검색엔진과 AI 검색 크롤러를 모두 허용합니다.
+
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://callvan.github.io/goodselr/sitemap.xml
