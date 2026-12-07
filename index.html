@@ -817,7 +817,9 @@
                           `📞 연락처: ${phone}\n\n` +
                           `⏰ 접수시간: ${new Date().toLocaleString('ko-KR')}`;
 
-      const smsHref = 'sms:01043134005?body=' + encodeURIComponent(textMessage);
+      // iOS는 body 구분자로 & 를, 안드로이드·PC는 ? 를 사용
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const smsHref = 'sms:01043134005' + (isIOS ? '&body=' : '?body=') + encodeURIComponent(textMessage);
 
       // PC에서도 문자 내용을 쓸 수 있도록 클립보드에 복사
       try {
