@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ==================== Google Analytics 4 (GA4) ==================== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XB9HTEL8F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3XB9HTEL8F');
+  </script>
   
   <!-- ==================== SEO 기본 검색엔진 최적화 ==================== -->
   <title>김해·장유·창원 중고차 수출 | 경남리버무역 - 당일 수출말소 & 추후감가 제로</title>
@@ -1025,6 +1034,20 @@
         openQuoteSms();
       });
     });
+  </script>
+
+  <!-- ==================== 문의 클릭(전화·문자·카톡) GA4 이벤트 ==================== -->
+  <script>
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest
+        ? e.target.closest('a[href^="tel:"], a[href^="sms:"], a[href*="open.kakao.com"], #sms-quote-btn')
+        : null;
+      if (!el || typeof gtag !== 'function') return;
+      var href = el.getAttribute('href') || '';
+      var method = (el.id === 'sms-quote-btn' || href.indexOf('sms:') === 0) ? 'sms'
+        : (href.indexOf('tel:') === 0 ? 'phone' : 'kakao');
+      gtag('event', 'contact_click', { method: method });
+    }, true);
   </script>
 </body>
 </html>
